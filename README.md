@@ -6,12 +6,24 @@ This repository hosts a mirror of the [**HP Linux Imaging and Printing (HPLIP)**
 
 If you need the **latest HPLIP version** or a specific older release, you can fetch it directly from this mirror.
 
-### Download the latest release (stable)
+### Download and install the latest release
 
 ```bash
-wget https://github.com/arembez/cups/releases/latest/hplip.run
-chmod +x hplip.run
-./hplip.run
+VERSION=$(curl -s https://api.github.com/repos/arembez/hplip/releases/latest | grep -o '"tag_name": "[^"]*"' | cut -d '"' -f4)
+curl -L "https://api.github.com/repos/arembez/hplip/tarball/refs/tags/$VERSION" | tar -xz && \
+cd $(ls -d arembez-hplip-*/ | head -1) && \
+chmod +x *.run && \
+./$(ls *.run | head -1)
+```
+
+### Or specified version
+
+```bash
+VERSION="v3.25.8"
+curl -L "https://api.github.com/repos/arembez/hplip/tarball/refs/tags/$VERSION" | tar -xz && \
+cd $(ls -d arembez-hplip-*/ | head -1) && \
+chmod +x *.run && \
+./$(ls *.run | head -1)
 ```
 
 ## 📄 License and Legal Information
