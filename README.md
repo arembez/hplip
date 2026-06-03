@@ -10,20 +10,38 @@ If you need the **latest HPLIP version** or a specific older release, you can fe
 
 ```bash
 VERSION=$(curl -s https://api.github.com/repos/arembez/hplip/releases/latest | grep -o '"tag_name": "[^"]*"' | cut -d '"' -f4)
-curl -L "https://api.github.com/repos/arembez/hplip/tarball/refs/tags/$VERSION" | tar -xz && \
-cd $(ls -d arembez-hplip-*/ | head -1) && \
-chmod +x *.run && \
+curl -L "https://api.github.com/repos/arembez/hplip/tarball/refs/tags/$VERSION" | tar -xz
+cd $(ls -d arembez-hplip-*/ | head -1)
+chmod +x *.run
 ./$(ls *.run | head -1)
 ```
 
 ### Or specified version
 
 ```bash
-VERSION="v3.25.8"
-curl -L "https://api.github.com/repos/arembez/hplip/tarball/refs/tags/$VERSION" | tar -xz && \
-cd $(ls -d arembez-hplip-*/ | head -1) && \
-chmod +x *.run && \
+VERSION="v3.26.4"
+curl -L "https://api.github.com/repos/arembez/hplip/tarball/refs/tags/$VERSION" | tar -xz
+cd $(ls -d arembez-hplip-*/ | head -1)
+chmod +x *.run
 ./$(ls *.run | head -1)
+```
+
+## 📦 Release Files Explained
+
+For each HPLIP version (e.g., `3.26.4`), this mirror provides the following files:
+
+| File | Description |
+|------|-------------|
+| `hplip-<version>.run` | Self‑extracting installer script. Contains the complete source code and, for some architectures, pre‑built binaries. Run it with `./hplip-<version>.run` to start the installation wizard. |
+| `hplip-<version>.tar.gz` | Source tarball – the raw source code of HPLIP. Useful for manual compilation or for distribution maintainers. |
+| `hplip-<version>-sources/` | Directory containing the extracted source tree (identical to the content of the `.tar.gz`). Provided for quick browsing or incremental builds without unpacking. |
+| `hplip-<version>.run.asc` | GPG signature for the `.run` installer. Verify it with HP’s public key to ensure integrity and authenticity. |
+| `hplip-<version>.tar.gz.asc` | GPG signature for the source tarball. |
+
+**Verifying signatures** (recommended):  
+Download HP’s public signing key from [hp.com](https://developers.hp.com/hp-linux-imaging-and-printing/gpg_key) and use:
+```bash
+gpg --verify hplip-<version>.tar.gz.asc hplip-<version>.tar.gz
 ```
 
 ## 📄 License and Legal Information
@@ -51,5 +69,3 @@ Each source file indicates which license applies to that file.
 - [List of Supported Printers](https://developers.hp.com/hp-linux-imaging-and-printing/supported_devices/index)
 - [SourceForge Project Page](https://sourceforge.net/projects/hplip/)
 - [GitHub repository (upstream tarballs tracked in git)](https://github.com/zdohnal/hplip)
-
----
