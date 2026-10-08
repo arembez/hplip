@@ -19,7 +19,7 @@ jobs:
 
       - name: Get version from tag
         id: get_version
-        uses: jannemattila/get-version-from-tag@v4
+        run: echo "version=${{ github.ref_name }}" | sed 's/^v//' >> $GITHUB_OUTPUT
 
       - name: Get current date
         run: echo "RELEASE_DATE=$(date --rfc-3339=date)" >> "$GITHUB_ENV"
